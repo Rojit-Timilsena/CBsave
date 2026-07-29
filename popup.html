@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CB Question Tracker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f8f9fa;
+    }
+    .header {
+      background: #1a73e8;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .content { padding: 16px 18px; }
+    .empty-state {
+      text-align: center;
+      padding: 32px 0;
+      color: #5f6368;
+    }
+    .empty-state .icon { font-size: 36px; margin-bottom: 12px; }
+    .empty-state p { line-height: 1.6; }
+    .card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card .label {
+      font-size: 12px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .card .value {
+      font-weight: 600;
+      font-size: 15px;
+      color: #1a1a1a;
+    }
+    .card .question-id {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .card .question-id .value {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 15px;
+      word-break: break-all;
+    }
+    .card .question-id .open-btn {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+    .card .question-id .open-btn:hover { background: #1557b0; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .tag {
+      background: #e8f0fe;
+      color: #1a73e8;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .footer {
+      padding: 12px 18px 14px;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer .timestamp {
+      font-size: 12px;
+      color: #5f6368;
+    }
+    .footer .clear-btn {
+      background: none;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #5f6368;
+      cursor: pointer;
+    }
+    .footer .clear-btn:hover {
+      background: #f1f3f4;
+      color: #d93025;
+      border-color: #d93025;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="9" stroke="#fff" stroke-width="2"/>
+      <path d="M6 10l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>CB Question Tracker</h1>
+  </div>
+  <div class="content" id="app">
+    <div class="empty-state" id="empty">
+      <div class="icon">📋</div>
+      <p><strong>No question tracked yet.</strong></p>
+      <p>Open a question in the CollegeBoard<br/>question bank to track it here.</p>
+    </div>
+    <div id="tracked" style="display:none;">
+      <div class="card">
+        <div class="question-id">
+          <div>
+            <div class="label">Question ID</div>
+            <div class="value" id="qid"></div>
+          </div>
+          <button class="open-btn" id="openBtn">Open</button>
+        </div>
+        <div class="row">
+          <div>
+            <div class="label">Page</div>
+            <div class="value" id="page"></div>
+          </div>
+          <div style="text-align:right;">
+            <div class="label">Total Pages</div>
+            <div class="value" id="totalPages"></div>
+          </div>
+        </div>
+        <div>
+          <div class="label">Filters</div>
+          <div class="tags" id="filters"></div>
+        </div>
+      </div>
+      <div class="footer">
+        <span class="timestamp" id="timestamp"></span>
+        <button class="clear-btn" id="clearBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

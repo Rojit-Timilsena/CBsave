@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "CB Question Bank Tracker",
+  "version": "1.1",
+  "description": "Tracks your last viewed question ID on the College Board Question Bank.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.collegeboard.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.collegeboard.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CB Question Tracker"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
